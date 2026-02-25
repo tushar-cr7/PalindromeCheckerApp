@@ -1,66 +1,31 @@
 public class PalindromeCheckerApp {
 
-    static class Node {
-        char data;
-        Node next;
+    // Recursive method to check palindrome
+    public static boolean isPalindrome(String str, int start, int end) {
 
-        Node(char data) {
-            this.data = data;
-            this.next = null;
+        // Base condition: If pointers have crossed or are equal
+        if (start >= end) {
+            return true;
         }
+
+        // If characters at start and end do not match
+        if (str.charAt(start) != str.charAt(end)) {
+            return false;
+        }
+
+        // Recursive call: move towards center
+        return isPalindrome(str, start + 1, end - 1);
     }
 
     public static void main(String[] args) {
+        String input = "madam";
 
-        String word = "level";
+        boolean result = isPalindrome(input, 0, input.length() - 1);
 
-        // Convert string to linked list
-        Node head = null, tail = null;
-        for (char ch : word.toCharArray()) {
-            Node newNode = new Node(ch);
-            if (head == null) {
-                head = tail = newNode;
-            } else {
-                tail.next = newNode;
-                tail = newNode;
-            }
-        }
-
-        // Find middle (fast & slow pointer)
-        Node slow = head, fast = head;
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-
-        // Reverse second half
-        Node prev = null, current = slow;
-        while (current != null) {
-            Node nextNode = current.next;
-            current.next = prev;
-            prev = current;
-            current = nextNode;
-        }
-
-        // Compare halves
-        Node firstHalf = head;
-        Node secondHalf = prev;
-        boolean isPalindrome = true;
-
-        while (secondHalf != null) {
-            if (firstHalf.data != secondHalf.data) {
-                isPalindrome = false;
-                break;
-            }
-            firstHalf = firstHalf.next;
-            secondHalf = secondHalf.next;
-        }
-
-        // Display result
-        if (isPalindrome) {
-            System.out.println(word + " is a palindrome.");
+        if (result) {
+            System.out.println(input + " is a Palindrome.");
         } else {
-            System.out.println(word + " is not a palindrome.");
+            System.out.println(input + " is NOT a Palindrome.");
         }
     }
 }
