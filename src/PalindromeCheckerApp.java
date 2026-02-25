@@ -1,43 +1,76 @@
-// Class that encapsulates palindrome checking logic
-class PalindromeChecker {
+import java.util.*;
 
-    private String text;
+// Strategy interface
+interface PalindromeStrategy {
+    boolean isPalindrome(String text);
+}
 
-    // Constructor
-    public PalindromeChecker(String text) {
-        // Normalize string: remove spaces, ignore case
-        this.text = text.replaceAll("\\s+", "").toLowerCase();
-    }
-
-    // Public method to check if text is a palindrome
-    public boolean checkPalindrome() {
-        return isPalindrome(0, text.length() - 1);
-    }
-
-    // Private recursive method
-    private boolean isPalindrome(int start, int end) {
-        if (start >= end) {  // Base condition
-            return true;
+// Strategy using Stack
+class StackStrategy implements PalindromeStrategy {
+    @Override
+    public boolean isPalindrome(String text) {
+        text = text.replaceAll("\\s+", "").toLowerCase();
+        Stack<Character> stack = new Stack<>();
+        for (char c : text.toCharArray()) {
+            stack.push(c);
         }
-        if (text.charAt(start) != text.charAt(end)) {
-            return false;
+        for (char c : text.toCharArray()) {
+            if (stack.pop() != c) {
+                return false;
+            }
         }
-        return isPalindrome(start + 1, end - 1);
+        return true;
     }
 }
 
+// Strategy using Deque
+class DequeStrategy implements PalindromeStrategy {
+    @Override
+    public boolean isPalindrome(String text) {
+        text = text.replaceAll("\\s+", "").toLowerCase();
+        Deque<Character> deque = new ArrayDeque<>();
+        for (char c : text.toCharArray()) {
+            deque.addLast(c);
+        }
+        while (deque.size() > 1) {
+            if (deque.removeFirst() != deque.removeLast()) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+// Context class
+class PalindromeChecker {
+    private PalindromeStrategy strategy;
+
+    // Inject strategy dynamically
+    public PalindromeChecker(PalindromeStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public void setStrategy(PalindromeStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public boolean check(String text) {
+        return strategy.isPalindrome(text);
+    }
+}
+
+// Application
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
         String input = "A man a plan a canal Panama";
 
-        // Create checker instance
-        PalindromeChecker checker = new PalindromeChecker(input);
+        // Choose strategy at runtime
+        PalindromeChecker checker = new PalindromeChecker(new StackStrategy());
 
-        // Check and print result
-        if (checker.checkPalindrome()) {
-            System.out.println("\"" + input + "\" is a Palindrome.");
-        } else {
-            System.out.println("\"" + input + "\" is NOT a Palindrome.");
-        }
+        System.out.println("Using StackStrategy: " + (checker.check(input) ? "Palindrome" : "Not Palindrome"));
+
+        // Switch to DequeStrategy dynamically
+        checker.setStrategy(new DequeStrategy());
+        System.out.println("Using DequeStrategy: " + (checker.check(input) ? "Palindrome" : "Not Palindrome"));
     }
 }
