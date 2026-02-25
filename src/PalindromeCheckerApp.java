@@ -1,27 +1,40 @@
-public class PalindromeCheckerApp {
+// Class that encapsulates palindrome checking logic
+class PalindromeChecker {
 
-    // Recursive method to check palindrome
-    public static boolean isPalindrome(String str, int start, int end) {
+    private String text;
+
+    // Constructor
+    public PalindromeChecker(String text) {
+        // Normalize string: remove spaces, ignore case
+        this.text = text.replaceAll("\\s+", "").toLowerCase();
+    }
+
+    // Public method to check if text is a palindrome
+    public boolean checkPalindrome() {
+        return isPalindrome(0, text.length() - 1);
+    }
+
+    // Private recursive method
+    private boolean isPalindrome(int start, int end) {
         if (start >= end) {  // Base condition
             return true;
         }
-
-        if (str.charAt(start) != str.charAt(end)) {  // Mismatch
+        if (text.charAt(start) != text.charAt(end)) {
             return false;
         }
-
-        return isPalindrome(str, start + 1, end - 1);  // Move towards center
+        return isPalindrome(start + 1, end - 1);
     }
+}
 
+public class PalindromeCheckerApp {
     public static void main(String[] args) {
         String input = "A man a plan a canal Panama";
 
-        // Normalize: remove spaces and convert to lowercase
-        String normalized = input.replaceAll("\\s+", "").toLowerCase();
+        // Create checker instance
+        PalindromeChecker checker = new PalindromeChecker(input);
 
-        boolean result = isPalindrome(normalized, 0, normalized.length() - 1);
-
-        if (result) {
+        // Check and print result
+        if (checker.checkPalindrome()) {
             System.out.println("\"" + input + "\" is a Palindrome.");
         } else {
             System.out.println("\"" + input + "\" is NOT a Palindrome.");
