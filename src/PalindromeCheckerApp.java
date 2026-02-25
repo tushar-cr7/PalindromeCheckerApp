@@ -2,30 +2,29 @@ public class PalindromeCheckerApp {
 
     // Recursive method to check palindrome
     public static boolean isPalindrome(String str, int start, int end) {
-
-        // Base condition: If pointers have crossed or are equal
-        if (start >= end) {
+        if (start >= end) {  // Base condition
             return true;
         }
 
-        // If characters at start and end do not match
-        if (str.charAt(start) != str.charAt(end)) {
+        if (str.charAt(start) != str.charAt(end)) {  // Mismatch
             return false;
         }
 
-        // Recursive call: move towards center
-        return isPalindrome(str, start + 1, end - 1);
+        return isPalindrome(str, start + 1, end - 1);  // Move towards center
     }
 
     public static void main(String[] args) {
-        String input = "madam";
+        String input = "A man a plan a canal Panama";
 
-        boolean result = isPalindrome(input, 0, input.length() - 1);
+        // Normalize: remove spaces and convert to lowercase
+        String normalized = input.replaceAll("\\s+", "").toLowerCase();
+
+        boolean result = isPalindrome(normalized, 0, normalized.length() - 1);
 
         if (result) {
-            System.out.println(input + " is a Palindrome.");
+            System.out.println("\"" + input + "\" is a Palindrome.");
         } else {
-            System.out.println(input + " is NOT a Palindrome.");
+            System.out.println("\"" + input + "\" is NOT a Palindrome.");
         }
     }
 }
